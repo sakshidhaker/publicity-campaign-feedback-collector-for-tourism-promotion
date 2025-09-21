@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Summary</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans',Helvetica,Arial;  background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80'); color:#fff; margin:0; padding:0;}
+header, footer{background:#222; color:#fff; padding:15px 30px; display:flex; justify-content:space-between; align-items:center;}
+nav a{color:#fff; margin-left:15px; text-decoration:none;}
+nav a:hover{color:#ffcc66;}
+main{padding:30px; display:flex; flex-direction:column; align-items:center;}
+h2{color:#ffcc66; margin-bottom:20px;}
+.filter-group{margin-bottom:20px;}
+select{padding:8px 12px; border-radius:8px; border:none;}
+table{border-collapse:collapse;width:100%;max-width:1000px;background:#333;color:#fff;border-radius:10px;overflow:hidden;}
+th,td{padding:12px 15px;}
+th{background:#ffcc66;color:#000;}
+tr:nth-child(even){background:#444;}
+canvas {
+  display: block;          /* center horizontally */
+  margin: 30px auto;       /* vertical 30px, horizontal center */
+  max-width: 600px;        /* maximum width */
+  width: 80%;              /* responsive width */
+  height: 400px;           /* fixed height */
+  background: #ddc678;     /* background color */
+  border-radius: 16px;     /* rounded corners */
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3); /* optional: slight shadow */
+}
+nav a:hover{color:#ffcc66}
+    nav a.button{background:#ffcc66;color:#000;padding:8px 14px;border-radius:8px}
+
+
+</style>
+</head>
+<body>
+<header>
+  <div>Campaign Feedback Collector</div>
+  <nav>
+    <a href="index.html"class="button">Home</a>
+    <a href="about.html"class="button">About</a>
+    <a href="feedbackform.html"class="button">Give Feedback</a>
+  </nav>
+</header>
+
+<main>
+<h2>Feedback Summary</h2>
+<div class="filter-group">
+<label style="margin-right:10px;">Filter by Campaign:</label>
+<select id="campaignFilter">
+  <option value="all">All Campaigns</option>
+  <option value="tourism_tv">TV Campaign</option>
+  <option value="tourism_online">Online Campaign</option>
+  <option value="tourism_print">Print Campaign</option>
+</select>
+</div>
+
+<table id="feedbackTable">
+<thead>
+<tr>
+<th>Name</th><th>Email</th><th>Campaign</th><th>Rating</th><th>Comments</th><th>Problem</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<canvas id="ratingChart"></canvas>
+</main>
+
+<footer> © 2025 Tourism Feedback collection through online feedback form 
+    by @indian govt...</footer>
+
+<script>
+const tableBody = document.querySelector('#feedbackTable tbody');
+const campaignFilter = document.getElementById('campaignFilter');
+const feedbacks = JSON.parse(localStorage.getItem('feedbacks')||'[]');
+const ctx = document.getElementById('ratingChart').getContext('2d');
+let ratingChart;
+
+function populateTable(filter='all'){
+  tableBody.innerHTML='';
+  const filtered = feedbacks.filter(f => filter==='all'?true:f.campaign===filter);
+  filtered.forEach(f=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML=`<td>${f.name}</td>
+                  <td>${f.email}</td>
+                  <td>${f.campaign.replace('tourism_','').toUpperCase()}</td>
+                  <td>${f.rating}</td>
+                  <td>${f.comments}</td>
+                  <td>${f.problem}</td>`;
+    tableBody.appendChild(tr);
+  });
+  updateChart(filtered);
+}
+
+function updateChart(data){
+  const counts = {Excellent:0, Good:0, Average:0, Poor:0, 'Very Poor':0};
+  data.forEach(f=>{
+    const r=parseInt(f.rating);
+    switch(r){
+      case 5: counts.Excellent++; break;
+      case 4: counts.Good++; break;
+      case 3: counts.Average++; break;
+      case 2: counts.Poor++; break;
+      case 1: counts['Very Poor']++; break;
+    }
+  });
+  const chartData={
+    labels:Object.keys(counts),
+    datasets:[{data:Object.values(counts), backgroundColor:['#ffcc66','#66ff66','#66ccff','#ff6666','#cc66ff']}]
+  };
+  if(ratingChart) ratingChart.destroy();
+  ratingChart=new Chart(ctx,{
+    type:'pie',
+    data:chartData,
+    options:{responsive:true, maintainAspectRatio:true, aspectRatio:1, plugins:{legend:{position:'bottom', labels:{color:'#fff'}}}}
+  });
+}
+
+campaignFilter.addEventListener('change',()=>populateTable(campaignFilter.value));
+populateTable();
+</script>
+</body>
+</html>

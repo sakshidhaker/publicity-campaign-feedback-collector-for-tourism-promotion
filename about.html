@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About - Campaign Feedback Collector</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans',Helvetica,Arial; background:#111}
+
+  body{
+    display:flex;flex-direction:column;min-height:100vh;
+    background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
+      background-size:cover;
+  }
+
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 36px;background:rgba(0,0,0,0.75);
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+  }
+  .brand{font-weight:700;font-size:1.25rem;letter-spacing:0.5px;color:#ffcc66}
+  nav a{color:#f0f0f0;text-decoration:none;margin-left:18px;font-weight:600;transition:color 0.25s}
+  nav a:hover{color:#ffcc66}
+  nav a.button{background:#ffcc66;color:#000;padding:8px 14px;border-radius:8px}
+
+  main{
+    flex:1;padding:40px;
+    display:flex;flex-direction:column;gap:30px;
+  }
+
+  .slider-container{
+    overflow:hidden;
+    width:100%;
+    max-width:1200px;
+    position:relative;
+    margin:auto;
+  }
+
+  .slider-track{
+    display:flex;
+    gap:30px;
+    animation: scrollLeft 25s linear infinite;
+  }
+
+  .slider-container:hover .slider-track{
+    animation-play-state: paused;
+  }
+
+  .slider-track.reverse{
+    animation: scrollRight 25s linear infinite;
+  }
+
+  @keyframes scrollLeft{
+    0%{transform: translateX(0%);}
+    100%{transform: translateX(-50%);}
+  }
+
+  @keyframes scrollRight{
+    0%{transform: translateX(-50%);}
+    100%{transform: translateX(0%);}
+  }
+
+  .about-box{
+    background:rgba(255,255,255,0.05);border-radius:16px;overflow:hidden;
+    backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display:flex;flex-direction:column;width:250px;height:250px;
+    flex-shrink:0;
+  }
+  .about-box:hover{
+    transform: translateY(-10px) scale(1.04);
+    box-shadow:0 16px 50px rgba(0,0,0,0.6);
+  }
+  .about-box img{
+    width:100%;height:50%;object-fit:cover;
+  }
+  .about-box-content{
+    padding:10px;
+    color:#fff;
+    height:50%;
+    overflow:auto;
+  }
+  .about-box-content h3{color:#ffcc66;margin-bottom:8px;font-size:1rem;}
+  .about-box-content p{color:rgba(255,255,255,0.9);line-height:1.4;font-size:0.85rem;}
+
+  footer{
+    padding:16px 26px;text-align:center;font-size:0.95rem;color:#f0f0f0;background:rgba(0,0,0,0.8);border-top:2px solid rgba(255,255,255,0.08);
+  }
+
+  @media (max-width:900px){
+    main{padding:20px;}
+    .about-box{width:200px;height:200px;}
+  }
+  @media (max-width:600px){
+    .about-box{width:180px;height:180px;}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">Campaign Feedback Collector</div>
+    <nav>
+      <a href="index.html"class="button">Home</a>
+      <a href="feedbackform.html"class="button">Give Feedback</a>
+      <a href="about.html" class="button">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- First row -->
+    <div class="slider-container">
+      <div class="slider-track">
+        <!-- Box 1 -->
+        <div class="about-box">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.EH-zd06fWuDtcDvqZr9oKQHaEv?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Our Mission">
+          <div class="about-box-content">
+            <h3>Our Mission</h3>
+            <p>We aim to gather valuable insights from the public to improve tourism campaigns. Collecting real feedback ensures our campaigns are effective, inclusive, and memorable. Each feedback is analyzed carefully to shape campaigns that attract travelers globally.</p>
+          </div>
+        </div>
+        <!-- Box 2 -->
+        <div class="about-box">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Our Vision">
+          <div class="about-box-content">
+            <h3>Our Vision</h3>
+            <p>We envision a future where tourism campaigns are guided by genuine public feedback. Travelers can explore the culture, history, and beauty of destinations with experiences tailored by real insights and engagement strategies that ensure satisfaction.</p>
+          </div>
+        </div>
+        <!-- Box 3 -->
+        <div class="about-box">
+          <img src="https://c8.alamy.com/comp/2RWAFM6/business-people-working-with-puzzles-solving-problems-find-solution-and-unique-approach-business-concept-isometric-illustration-2RWAFM6.jpg" alt="Unique Approach">
+          <div class="about-box-content">
+            <h3>Unique Approach</h3>
+            <p>Combining technology, creativity, and user-centered design, our approach ensures feedback collection is fun, insightful, and engaging. Hover animations and interactive boxes motivate participants to share detailed responses.</p>
+          </div>
+        </div>
+        <!-- Box 4 -->
+        <div class="about-box">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="Team Expertise">
+          <div class="about-box-content">
+            <h3>Team Expertise</h3>
+            <p>Our experienced team of marketers, designers, and analysts understands tourism trends and creates campaigns that resonate with diverse audiences. Their insights ensure campaigns achieve maximum impact while maintaining creativity and quality.</p>
+          </div>
+        </div>
+        <!-- Box 5 -->
+        <div class="about-box">
+          <img src="https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=800&q=80" alt="Future Goals">
+          <div class="about-box-content">
+            <h3>Future Goals</h3>
+            <p>Our future plan includes AI-driven analytics and visualization tools to help designers identify trends and optimize campaigns. We aim to enhance tourism promotions globally while enriching travelers’ experiences with personalized insights.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Second row -->
+    <div class="slider-container">
+      <div class="slider-track reverse">
+        <!-- Box 6 -->
+        <div class="about-box">
+          <img src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&w=800&q=80" alt="Customer Focus">
+          <div class="about-box-content">
+            <h3>Customer Focus</h3>
+            <p>We prioritize user feedback and customer experience to ensure campaigns meet expectations. Engaging users in surveys and interactive sessions allows us to fine-tune promotions effectively.</p>
+          </div>
+        </div>
+        <!-- Box 7 -->
+        <div class="about-box">
+          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=800&q=80" alt="Innovative Techniques">
+          <div class="about-box-content">
+            <h3>Innovative Techniques</h3>
+            <p>We integrate modern techniques like AI analysis, digital campaigns, and interactive tools to collect and interpret feedback. This helps our team craft data-driven promotions that stand out in the market.</p>
+          </div>
+        </div>
+        <!-- Box 8 -->
+        <div class="about-box">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Collaboration">
+          <div class="about-box-content">
+            <h3>Collaboration</h3>
+            <p>We collaborate with tourism boards, marketers, and local businesses to ensure campaigns are impactful. Feedback from these stakeholders is crucial for refining strategies and achieving long-term success.</p>
+          </div>
+        </div>
+        <!-- Box 9 -->
+        <div class="about-box">
+          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80" alt="Sustainability">
+          <div class="about-box-content">
+            <h3>Sustainability</h3>
+            <p>We ensure that all campaigns respect local culture and environment. Sustainable tourism promotions help preserve destinations and enhance visitor experiences without harming nature or communities.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2025 Tourism Feedback collection through online feedback form 
+    by @indian govt...
+  </footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You - Feedback Submitted</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans',Helvetica,Arial;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1516685018646-54996e6f7e7f?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  header, footer{
+    background:rgba(0,0,0,0.75);
+    color:#fff;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .brand{font-weight:700;font-size:1.25rem;color:#ffcc66;}
+  nav a{
+    color:#fff;
+    margin-left:15px;
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:8px;
+    transition:0.3s;
+  }
+  nav a:hover{
+    background:#ffcc66;
+    color:#000;
+  }
+
+  main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+  }
+
+  h1{
+    font-size:2.5rem;
+    color:#ffcc66;
+    margin-bottom:20px;
+  }
+  p{
+    font-size:1.2rem;
+    margin-bottom:30px;
+  }
+  .btn-group{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .btn{
+    padding:12px 24px;
+    background:#ffcc66;
+    color:#000;
+    font-weight:600;
+    border:none;
+    border-radius:8px;
+    text-decoration:none;
+    transition:0.3s;
+  }
+  .btn:hover{
+    background:#e6b800;
+  }
+  nav a:hover{color:#edb544}
+    nav a.button{background:#ffcc66;color:#000;padding:8px 14px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Campaign Feedback Collector</div>
+  <nav>
+    <a href="index.html"class="button">Home</a>
+    <a href="about.html"class="button">About</a>
+    <a href="feedbackform.html"class="button">Give Feedback</a>
+    <a href="summary.html"class="button">Summary</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Thank You!</h1>
+  <p>Your feedback has been successfully submitted.<br>We appreciate your valuable input.</p>
+  <div class="btn-group">
+    <a href="index.html" class="btn">Home</a>
+    <a href="feedbackform.html" class="btn">Submit Another Feedback</a>
+    <a href="summary.html" class="btn">View Summary</a>
+  </div>
+</main>
+
+<footer>
+ © 2025 Tourism Feedback collection through online feedback form 
+    by @indian govt...
+</footer>
+</body>
+</html>
+
